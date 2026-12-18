@@ -24,7 +24,8 @@ export default function App() {
   const epochs = useRef<Record<string, string>>({});
   const views = useRef<CameraViewStore>({});
   const active = series.find((item) => item.id === selected) ?? series[0];
-  useDialogFocus(open ? "dissection-import-title" : performanceOpen ? "performance-title" : null, () => { setOpen(false); setPerformanceOpen(false); });
+  const closeDialogs = useCallback(() => { setOpen(false); setPerformanceOpen(false); }, []);
+  useDialogFocus(open ? "dissection-import-title" : performanceOpen ? "performance-title" : null, closeDialogs);
   const refresh = useCallback(async () => {
     const responses = await Promise.all([fetch("/api/dissection/stages", { cache: "no-store" }), fetch("/api/dissection/specimens", { cache: "no-store" })]);
     if (responses.some((response) => !response.ok)) throw new Error("Could not load dissection specimens.");

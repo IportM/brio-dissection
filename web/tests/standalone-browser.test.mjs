@@ -60,6 +60,7 @@ test("the independent app preserves navigation, import access and layout on desk
     assert.ok(await nonblank() > 30);
     await page.getByRole("button", { name: "Next dissection epoch" }).click();
     assert.equal(await page.locator("#dissection-stage").inputValue(), "1");
+    await page.locator(".dissection-source", { hasText: /^Full resolution$/ }).waitFor();
     await page.getByLabel("Dissection specimen", { exact: true }).selectOption("bradipho-01");
     await page.getByLabel("Dissection specimen", { exact: true }).selectOption("imported-dissection");
     assert.equal(await page.locator("#dissection-stage").inputValue(), "1");
@@ -68,6 +69,9 @@ test("the independent app preserves navigation, import access and layout on desk
     await page.getByRole("button", { name: "Import data", exact: true }).click();
     await page.getByRole("dialog", { name: "Import data", exact: true }).waitFor();
     assert.match(await page.getByRole("dialog").innerText(), /matching MTL and texture/);
+    const closure = page.getByRole("checkbox", { name: "Prepare visual closure", exact: true });
+    await closure.focus(); await page.waitForTimeout(1200);
+    assert.equal(await closure.evaluate((element) => element === document.activeElement), true, "Environment polling must not steal form focus");
     await page.keyboard.press("Escape"); assert.equal(await page.getByRole("dialog").count(), 0);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole("button", { name: "Collapse 3D panel", exact: true }).click();
