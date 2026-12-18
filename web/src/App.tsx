@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { X, Square, Trash2 } from "lucide-react";
+import { Activity, RotateCcw, X, Square, Trash2 } from "lucide-react";
 import DissectionImportPanel from "./DissectionImportPanel";
 import GuidedHelp from "./GuidedHelp";
 import PerformanceDialog from "./PerformanceDialog";
@@ -23,9 +23,29 @@ export default function App() {
   const [initialStage, setInitialStage] = useState<string>();
   const epochs = useRef<Record<string, string>>({});
   const views = useRef<CameraViewStore>({});
+  const sessionMenuRef = useRef<HTMLDetailsElement>(null);
   const active = series.find((item) => item.id === selected) ?? series[0];
   const closeDialogs = useCallback(() => { setOpen(false); setPerformanceOpen(false); }, []);
   useDialogFocus(open ? "dissection-import-title" : performanceOpen ? "performance-title" : null, closeDialogs);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      const menu = sessionMenuRef.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    };
+    const closeWithEscape = (event: KeyboardEvent) => {
+      const menu = sessionMenuRef.current;
+      if (event.key !== "Escape" || !menu?.open) return;
+      event.preventDefault();
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeWithEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeWithEscape);
+    };
+  }, []);
   const refresh = useCallback(async () => {
     const responses = await Promise.all([fetch("/api/dissection/stages", { cache: "no-store" }), fetch("/api/dissection/specimens", { cache: "no-store" })]);
     if (responses.some((response) => !response.ok)) throw new Error("Could not load dissection specimens.");
@@ -68,14 +88,15 @@ export default function App() {
       </div>
       <div className="topbar-actions">
         <button type="button" className="registration-button" data-tour="import-data" onClick={() => { setPerformanceOpen(false); setOpen(true); }}>Import data</button>
-        <details className="dissection-session-menu"><summary>Session</summary><div>
-          <button type="button" onClick={() => { setOpen(false); setPerformanceOpen(true); }}>Performance check</button>
-          <button type="button" onClick={() => { views.current = {}; setReset((value) => value + 1); setCollapsed(false); setColor("#929e9e"); }}>Reset display</button>
-          <button type="button" disabled={!busy} onClick={stop}><Square size={14} />Stop calculations</button>
-          <button type="button" disabled={busy} onClick={() => {
+        <details className="image-menu session-menu" ref={sessionMenuRef}><summary>Session</summary><div className="image-menu-popover">
+          <button type="button" onClick={() => { sessionMenuRef.current!.open = false; setOpen(false); setPerformanceOpen(true); }}><Activity size={15} aria-hidden="true" />Performance check</button>
+          <button type="button" className="is-danger" disabled={!busy} title="Stop active imports and calculations" onClick={() => { sessionMenuRef.current!.open = false; stop(); }}><Square size={14} aria-hidden="true" />Stop</button>
+          <button type="button" onClick={() => { sessionMenuRef.current!.open = false; views.current = {}; setReset((value) => value + 1); setCollapsed(false); setColor("#929e9e"); }}><RotateCcw size={15} aria-hidden="true" />Reset display</button>
+          <button type="button" className="is-danger" disabled={busy} onClick={() => {
+            sessionMenuRef.current!.open = false;
             if (!confirm("Delete ALL personal dissection epochs and source files? Built-in specimens will be kept. This cannot be undone.")) return;
             void action("/api/session", "DELETE").then(async () => { epochs.current = {}; views.current = {}; setSelected(""); await refresh(); }).catch((failure) => setError(String(failure)));
-          }}><Trash2 size={14} />Delete all personal data</button>
+          }}><Trash2 size={14} aria-hidden="true" />Delete all personal data</button>
         </div></details>
       </div>
     </header>
