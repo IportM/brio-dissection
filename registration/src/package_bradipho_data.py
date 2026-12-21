@@ -81,7 +81,7 @@ def package_data(root):
                 records.append({"path": relative, "bytes": size, "sha256": checksum.hexdigest()})
         pending.replace(archive)
         archives.append({"name": name, "bytes": archive.stat().st_size, "sha256": digest(archive), "files": records})
-    manifest = {"version": 1, "repository": "IportM/GameBrain", "release": RELEASE, "archives": archives}
+    manifest = {"version": 1, "repository": "IportM/MouseBrainStudio", "release": RELEASE, "archives": archives}
     destination = root / "web/data/bradipho-v1.json"
     destination.parent.mkdir(parents=True, exist_ok=True)
     pending = destination.with_suffix(".json.part")

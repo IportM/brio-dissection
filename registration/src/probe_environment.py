@@ -1,4 +1,4 @@
-"""Read-only probe for BRIO Dissection's mesh dependencies."""
+"""Read-only probe for BraDIPhoStudio's mesh dependencies."""
 import importlib
 import importlib.util
 import json

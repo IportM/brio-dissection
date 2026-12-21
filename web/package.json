@@ -1,5 +1,5 @@
 {
-  "name": "brio-dissection-web", "version": "0.1.0", "private": true, "type": "module",
+  "name": "bradiphostudio-web", "version": "0.1.0", "private": true, "type": "module",
   "scripts": {
     "setup": "node scripts/setup.mjs", "doctor": "node scripts/setup.mjs --check",
     "setup:dissection": "node scripts/setup-dissection.mjs",

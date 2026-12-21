@@ -3,8 +3,9 @@ import { createReadStream, lstatSync, mkdirSync, openSync, writeSync, closeSync,
 import { dirname, resolve, sep } from "node:path";
 import { Unzip, UnzipInflate } from "fflate";
 
-export const DATA_REPOSITORY = "IportM/brio-mouse";
-const DATA_REPOSITORY_ALIASES = new Set([DATA_REPOSITORY, "IportM/GameBrain"]);
+export const DATA_REPOSITORY = "IportM/MouseBrainStudio";
+// Published indexes are immutable; accept all historical names of the same host.
+const DATA_REPOSITORY_ALIASES = new Set([DATA_REPOSITORY, "IportM/brio-mouse", "IportM/GameBrain"]);
 export function safeDataPath(root, path) {
   if (typeof path !== "string" || !/^spc-0[12]\/[A-Za-z0-9._/-]+$/.test(path) || path.split("/").some((part) => !part || part === "." || part === ".." || part.endsWith(".") || /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(part))) throw new Error("Unsafe dataset path");
   const destination = resolve(root, path);

@@ -77,7 +77,7 @@ test("the independent app preserves navigation, import access and layout on desk
     assert.equal(await session.evaluate((element) => element.open), false);
     assert.equal(await summary.evaluate((element) => element === document.activeElement), true);
     await summary.click();
-    await page.getByRole("heading", { name: "BRIO Dissection", exact: true }).click();
+    await page.getByRole("heading", { name: "BraDIPhoStudio", exact: true }).click();
     assert.equal(await session.evaluate((element) => element.open), false);
     await summary.click();
     await session.getByRole("button", { name: "Reset display", exact: true }).click();

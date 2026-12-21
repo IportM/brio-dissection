@@ -2,11 +2,11 @@
 
 ## Automatic Installation
 
-In BRIO Dissection, `pnpm run setup` installs the mesh environment. Run `pnpm run download:data` separately for
+In BraDIPhoStudio, `pnpm run setup` installs the mesh environment. Run `pnpm run download:data` separately for
 the prepared 01/02 reference data. To download data only after updating the repository, run `pnpm install` followed by
 `pnpm run download:data` from `web/`. This command uses Node.js, not Python, and reuses checksum-valid local files.
-It downloads pinned, checksum-verified archives from the `bradipho-data-v1` GitHub Release in `IportM/brio-mouse`.
-These release assets stay there even though their preparation tools now belong to BRIO Dissection.
+It downloads pinned, checksum-verified archives from the `bradipho-data-v1` GitHub Release in `IportM/MouseBrainStudio`.
+These release assets stay there even though their preparation tools now belong to BraDIPhoStudio.
 Approximate size: 5.61 GiB compressed / 11.5 GiB installed. Keep at least 15 GB free for data and temporary extraction,
 in addition to scientific dependencies. Reload the site after installation.
 

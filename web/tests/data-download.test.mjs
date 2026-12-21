@@ -23,17 +23,18 @@ function fixture(t) {
   return { root, files, zip, archive, manifest };
 }
 
-test("BRIO uses the renamed data host while accepting unchanged legacy manifests", (t) => {
+test("Brain Studio uses the renamed data host while accepting unchanged legacy manifests", (t) => {
   const { manifest } = fixture(t);
-  assert.equal(DATA_REPOSITORY, "IportM/brio-mouse");
+  assert.equal(DATA_REPOSITORY, "IportM/MouseBrainStudio");
   assert.equal(validateDataManifest(manifest), manifest);
   const renamed = { ...manifest, repository: DATA_REPOSITORY };
   assert.equal(validateDataManifest(renamed), renamed);
-  assert.throws(() => validateDataManifest({ ...manifest, repository: "IportM/brio-dissection" }), /Invalid/);
+  assert.equal(validateDataManifest({ ...manifest, repository: "IportM/brio-mouse" }).repository, "IportM/brio-mouse");
+  assert.throws(() => validateDataManifest({ ...manifest, repository: "IportM/BraDIPhoStudio" }), /Invalid/);
 });
 test("data-only install streams verified files, preserves unrelated data and skips valid local files", async (t) => {
   const { root, files, zip, manifest } = fixture(t); let requests = 0;
-  const options = { root, manifest, log() {}, fetchImpl: async (url) => { requests++; assert.match(url, /^https:\/\/github.com\/IportM\/brio-mouse\/releases\/download\//); return new Response(zip); } };
+  const options = { root, manifest, log() {}, fetchImpl: async (url) => { requests++; assert.match(url, /^https:\/\/github.com\/IportM\/MouseBrainStudio\/releases\/download\//); return new Response(zip); } };
   const keep = join(root, "Bradipho/prepared/spc-01/custom.txt"); mkdirSync(join(keep, ".."), { recursive: true }); writeFileSync(keep, "keep");
   const first = await installData(options);
   assert.equal(first.downloaded, 4); assert.equal(requests, 1);

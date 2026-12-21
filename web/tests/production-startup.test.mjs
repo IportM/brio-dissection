@@ -28,5 +28,5 @@ test("the bundled production entry starts exactly one independent server", async
     await new Promise((done) => setTimeout(done, 50));
   }
   assert.ok(response?.ok, output); assert.equal(await response.text(), "synthetic dissection shell");
-  assert.equal((output.match(/Dissection: http/g) ?? []).length, 1, output);
+  assert.equal((output.match(/BraDIPhoStudio: http/g) ?? []).length, 1, output);
 });

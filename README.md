@@ -1,13 +1,13 @@
-# BRIO Dissection
+# BraDIPhoStudio
 
-**BRIO - Brain Research, Imaging and Observation.**
+**Brain Studio**
 Dissection epochs, textured meshes, BraDiPho annotations and tractography.
 
 Requires Node.js 22+ and Python 3.12 (64-bit).
 
 ```bash
-git clone https://github.com/IportM/brio-dissection.git
-cd brio-dissection/web
+git clone https://github.com/IportM/BraDIPhoStudio.git
+cd BraDIPhoStudio/web
 npx --yes pnpm@10 install
 npx --yes pnpm@10 run setup
 npx --yes pnpm@10 run download:data
@@ -22,6 +22,6 @@ Existing local folders do not need renaming. For an existing checkout, start at 
 Private data is browser-specific; Delete all never removes built-in specimens.
 Source checkpoint: GameBrain `1ba70c9`, tag `integrated-before-split-2026-12-18`.
 BraDiPho data keeps its source attribution and licence, displayed in the viewer.
-The prepared datasets remain hosted in [BRIO Mouse releases](https://github.com/IportM/brio-mouse/releases/tag/bradipho-data-v1). Downloads use the new address; legacy manifests remain accepted and archive checksums are unchanged.
+The prepared datasets remain hosted in [MouseBrainStudio releases](https://github.com/IportM/MouseBrainStudio/releases/tag/bradipho-data-v1). Downloads use the new address; legacy manifests remain accepted and archive checksums are unchanged.
 
 [BraDiPho data maintenance](docs/bradipho.md). To install only missing mesh dependencies without upgrading installed ones, run `npx --yes pnpm@10 run setup:dissection` from `web/`.
